@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meethi Bakery — Fresh Cakes, Biscuits &amp; Bread</title>
+<meta name="description" content="Meethi Bakery — fresh cakes, biscuits, bread, samosa aur patties. Order online ya visit karein. (Demo website)" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Meethi Bakery home">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-name">Meethi Bakery</span>
+    </a>
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      <a href="#menu">Menu</a>
+      <a href="#order">Cake Order</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Timings &amp; Location</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="sr-only">Menu kholen</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker">Fresh daily · Ghar jaisa swaad</p>
+        <h1>Taaza cakes, bread aur namkeen — roz subah bakery se.</h1>
+        <p class="hero-sub">Meethi Bakery me har cheez roz taazi banti hai — birthday cakes, biscuits, samosa aur patties. Order karein ya seedha shop par tashreef le aayein.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#order">Cake Order Karein</a>
+          <a class="btn btn-ghost" href="#menu">Menu Dekhein</a>
+        </div>
+        <p class="demo-note">Ye demo website hai — prices aur items sample data hain.</p>
+      </div>
+      <div class="hero-media" aria-hidden="false">
+        <figure class="hero-card hero-card-main">
+          <div class="ph ph-cake" role="img" aria-label="Fresh chocolate cake — demo image, apni photo lagayein">
+            <span>Demo photo — chocolate cake</span>
+          </div>
+          <figcaption>Fresh chocolate truffle cake</figcaption>
+        </figure>
+        <figure class="hero-card hero-card-side">
+          <div class="ph ph-bread" role="img" aria-label="Freshly baked bread — demo image, apni photo lagayein">
+            <span>Demo photo — fresh bread</span>
+          </div>
+          <figcaption>Roz subah taaza bread</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="section" id="menu">
+    <div class="container">
+      <h2 class="section-title">Hamara Menu</h2>
+      <p class="section-sub">Cakes, biscuits, bread aur namkeen — sab kuch. Category se filter karein.</p>
+      <div class="filters" id="menuFilters" role="group" aria-label="Menu category filter">
+        <button class="chip is-active" data-cat="all" aria-pressed="true">Sab</button>
+        <button class="chip" data-cat="cakes" aria-pressed="false">Cakes</button>
+        <button class="chip" data-cat="biscuits" aria-pressed="false">Biscuits</button>
+        <button class="chip" data-cat="bread" aria-pressed="false">Bread</button>
+        <button class="chip" data-cat="namkeen" aria-pressed="false">Namkeen</button>
+      </div>
+      <ul class="menu-grid" id="menuGrid"></ul>
+      <p class="empty-msg" id="menuEmpty" hidden>Is category me abhi kuch nahi hai.</p>
+      <p class="demo-note">Prices PKR me hain — sample data, asli menu shop se confirm karein.</p>
+    </div>
+  </section>
+
+  <!-- CAKE ORDER FORM -->
+  <section class="section section-alt" id="order">
+    <div class="container">
+      <h2 class="section-title">Cake Order Form</h2>
+      <p class="section-sub">Size, flavour aur date chunein — total price khud calculate hoga.</p>
+      <form id="orderForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cakeSize">Cake Size</label>
+            <select id="cakeSize" name="cakeSize" required>
+              <option value="" selected disabled>Size chunein</option>
+              <option value="1">1 Pound — Rs 1,500</option>
+              <option value="2">2 Pounds — Rs 2,800</option>
+              <option value="3">3 Pounds — Rs 4,000</option>
+              <option value="5">5 Pounds — Rs 6,500</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cakeFlavour">Flavour</label>
+            <select id="cakeFlavour" name="cakeFlavour" required>
+              <option value="" selected disabled>Flavour chunein</option>
+              <option value="chocolate">Chocolate — +Rs 300</option>
+              <option value="vanilla">Vanilla — +Rs 0</option>
+              <option value="redvelvet">Red Velvet — +Rs 500</option>
+              <option value="coffee">Coffee — +Rs 400</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <span class="field-label" id="nameLabel">Naam likhwana hai? (icing par)</span>
+            <div class="radio-row" role="radiogroup" aria-labelledby="nameLabel">
+              <label class="radio-card">
+                <input type="radio" name="writeName" value="yes" />
+                <span>Haan — +Rs 100</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="writeName" value="no" checked />
+                <span>Nahi</span>
+              </label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cakeName">Naam (agar Haan select kiya)</label>
+            <input type="text" id="cakeName" name="cakeName" placeholder="Jaise: Ayesha" maxlength="30" />
+          </div>
+          <div class="field">
+            <label for="cakeDate">Kab chahiye?</label>
+            <input type="date" id="cakeDate" name="cakeDate" required />
+          </div>
+          <div class="field field-full">
+            <span class="field-label" id="modeLabel">Delivery ya Pickup?</span>
+            <div class="radio-row" role="radiogroup" aria-labelledby="modeLabel">
+              <label class="radio-card">
+                <input type="radio" name="orderMode" value="delivery" />
+                <span>Delivery — +Rs 200</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="orderMode" value="pickup" checked />
+                <span>Pickup — Free</span>
+              </label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="custName">Aapka Naam</label>
+            <input type="text" id="custName" name="custName" required placeholder="Poora naam" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="custPhone">Phone Number</label>
+            <input type="tel" id="custPhone" name="custPhone" required placeholder="03XX-XXXXXXX" autocomplete="tel" />
+          </div>
+        </div>
+        <div class="order-summary" aria-live="polite">
+          <h3>Order Summary</h3>
+          <ul id="summaryList">
+            <li class="summary-empty">Size aur flavour chunein — total yahan dikhega.</li>
+          </ul>
+          <p class="summary-total">Total: <strong id="totalPrice">Rs 0</strong></p>
+        </div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-wide">Order Confirm Karein (Demo)</button>
+        <p class="demo-note">Ye demo form hai — order save nahi hota, sirf total price calculate hota hai.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- BIRTHDAY CAKE GALLERY -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <h2 class="section-title">Birthday Cake Gallery</h2>
+      <p class="section-sub">Hamari special birthday cakes — prices ke saath. (Demo images)</p>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- TIMINGS / LOCATION / CONTACT -->
+  <section class="section section-alt" id="visit">
+    <div class="container">
+      <h2 class="section-title">Timings, Location &amp; Contact</h2>
+      <div class="visit-grid">
+        <div class="visit-card">
+          <h3>Timings</h3>
+          <ul class="timing-list">
+            <li><span>Monday – Saturday</span><span>8:00 AM – 10:00 PM</span></li>
+            <li><span>Friday</span><span>8:00 AM – 12:30 PM, 2:30 – 10:00 PM</span></li>
+            <li><span>Sunday</span><span>9:00 AM – 9:00 PM</span></li>
+          </ul>
+        </div>
+        <div class="visit-card">
+          <h3>Location</h3>
+          <p>Main Bazar Road, Near Chowk,<br>Lahore, Pakistan</p>
+          <p class="muted">Demo address — apna asli address yahan likhein.</p>
+        </div>
+        <div class="visit-card">
+          <h3>Contact</h3>
+          <p>Phone: <a href="tel:+923001234567">0300-1234567</a></p>
+          <p>WhatsApp: <a href="https://wa.me/923001234567" target="_blank" rel="noopener">0300-1234567</a></p>
+          <p>Email: <a href="mailto:hello@meethibakery.pk">hello@meethibakery.pk</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container container-narrow">
+      <h2 class="section-title">FAQ</h2>
+      <p class="section-sub">Aksar poochay janay walay sawal.</p>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© <span id="year"></span> Meethi Bakery — Demo website. Saari prices aur items sample data hain.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
